@@ -64,8 +64,8 @@
     let last = 10, queued = false;
     const step = () => {
       queued = false;
-      const run = sec.offsetHeight - innerHeight;
-      const p = Math.min(1, Math.max(0, (-sec.getBoundingClientRect().top + 64) / run / .8 - .08));
+      const bar = document.querySelector('header').offsetHeight, run = sec.offsetHeight - innerHeight;
+      const p = Math.min(1, Math.max(0, (bar - sec.getBoundingClientRect().top) / run / .8 - .08));
       const n = Math.round(60 - 50 * p);
       if (n !== last) show(last = n);
     };
